@@ -1,5 +1,6 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -10,7 +11,8 @@ export default function HomeScreen() {
       <Text style={styles.subtitle}>Gestión inmobiliaria profesional</Text>
 
       <View style={styles.menu}>
-        <MenuItem label="Inicio" emoji="🏠" onPress={() => router.push('/home')} color="#4CAF50" />
+        {/* Ahora "Inicio" lleva a "Nosotros" */}
+        <MenuItem label="Inicio" emoji="🏠" onPress={() => router.push('/about')} color="#4CAF50" />
         <MenuItem label="Propiedades" emoji="📋" onPress={() => router.push('/properties')} color="#2196F3" />
         <MenuItem label="Agregar Propiedad" emoji="➕" onPress={() => router.push('/add-property')} color="#FF9800" />
         <MenuItem label="Agendar Visita" emoji="📅" onPress={() => router.push('/schedule-visit')} color="#9C27B0" />

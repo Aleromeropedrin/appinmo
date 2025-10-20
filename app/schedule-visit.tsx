@@ -74,7 +74,10 @@ export default function ScheduleVisit() {
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Agendar Visita</Text>
+      <View style={styles.header}>
+        <Text style={styles.back} onPress={() => router.push('/home')}>← Inicio</Text>
+        <Text style={styles.title}>Agendar Visita</Text>
+      </View>
 
       <Text style={styles.label}>Nombre del cliente *</Text>
       <TextInput
@@ -135,7 +138,9 @@ const isValidTime = (time: string) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#f9f9f9' },
-  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 20 },
+  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
+  back: { color: '#1976D2', fontSize: 16, marginRight: 10 },
+  title: { fontSize: 20, fontWeight: 'bold', flex: 1 },
   label: { fontSize: 16, fontWeight: '600', marginTop: 12, marginBottom: 4 },
   input: {
     borderWidth: 1,

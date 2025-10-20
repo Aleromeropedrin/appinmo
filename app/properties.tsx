@@ -1,10 +1,10 @@
-import { useRouter } from 'expo-router';
-import { onValue, ref } from 'firebase/database';
-import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import PropertyCard from '../src/components/PropertyCard';
+import React, { useState, useEffect } from 'react';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { ref, onValue } from 'firebase/database';
 import { database } from '../src/services/firebase';
 import { getOfflineProperties } from '../src/utils/offlineStorage';
+import PropertyCard from '../src/components/PropertyCard';
+import { useRouter } from 'expo-router';
 
 const exampleProperties = [
   { id: '001', title: 'Departamento 2 ambientes en Palermo', type: 'venta', category: 'apartamento', price: 450000, location: 'Palermo, CABA', latitude: -34.588, longitude: -58.407, zone: 'Zona Norte', createdAt: new Date().toISOString() },
@@ -41,7 +41,7 @@ export default function PropertyList() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
+      <View style={styles.container}>
         <Text>Cargando...</Text>
       </View>
     );
@@ -49,7 +49,10 @@ export default function PropertyList() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Propiedades</Text>
+      <View style={styles.header}>
+        <Text style={styles.title}>Propiedades</Text>
+        <Text style={styles.back} onPress={() => router.push('/home')}>← Inicio</Text>
+      </View>
       <FlatList
         data={properties}
         keyExtractor={(item) => item.id}
@@ -69,6 +72,7 @@ export default function PropertyList() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#f9f9f9' },
-  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 16 },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' }
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
+  title: { fontSize: 20, fontWeight: 'bold' },
+  back: { color: '#1976D2', fontSize: 16 }
 });

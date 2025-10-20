@@ -23,7 +23,7 @@ export default function PropertyDetail() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
+      <View style={styles.container}>
         <Text>Cargando...</Text>
       </View>
     );
@@ -31,7 +31,7 @@ export default function PropertyDetail() {
 
   if (!property) {
     return (
-      <View style={styles.center}>
+      <View style={styles.container}>
         <Text>Propiedad no disponible</Text>
       </View>
     );
@@ -39,7 +39,10 @@ export default function PropertyDetail() {
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>{property.title}</Text>
+      <View style={styles.header}>
+        <Text style={styles.back} onPress={() => router.push('/home')}>← Inicio</Text>
+        <Text style={styles.title}>{property.title}</Text>
+      </View>
 
       <DetailRow label="Tipo" value={property.type === 'venta' ? 'Venta' : 'Alquiler'} />
       <DetailRow label="Categoría" value={capitalize(property.category)} />
@@ -80,10 +83,11 @@ const capitalize = (text: string) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#f9f9f9' },
-  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 20 },
+  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
+  back: { color: '#1976D2', fontSize: 16, marginRight: 10 },
+  title: { fontSize: 20, fontWeight: 'bold', flex: 1 },
   row: { flexDirection: 'row', marginBottom: 12 },
   label: { fontWeight: '600', width: 100, color: '#333' },
   value: { flex: 1, color: '#555' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   buttonContainer: { marginVertical: 24 }
 });

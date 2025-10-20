@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, TextInput, Button, Alert, StyleSheet } from 'react-native';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { useRouter } from 'expo-router';
 
 const authInstance = getAuth();
@@ -13,17 +13,9 @@ export default function LoginScreen() {
   const handleLogin = async () => {
     try {
       await signInWithEmailAndPassword(authInstance, email, password);
+      router.replace('/home');
     } catch (error: any) {
       Alert.alert('Error', 'Credenciales inválidas');
-    }
-  };
-
-  const handleSignUp = async () => {
-    try {
-      await createUserWithEmailAndPassword(authInstance, email, password);
-      Alert.alert('Éxito', 'Usuario creado correctamente');
-    } catch (error: any) {
-      Alert.alert('Error', error.message || 'No se pudo registrar');
     }
   };
 
@@ -45,7 +37,6 @@ export default function LoginScreen() {
         secureTextEntry
       />
       <Button title="Ingresar" onPress={handleLogin} />
-      <Button title="Crear cuenta" onPress={handleSignUp} color="#666" />
     </View>
   );
 }

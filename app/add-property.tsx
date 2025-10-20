@@ -32,12 +32,25 @@ export default function AddProperty() {
   const [price, setPrice] = useState('');
   const [location, setLocation] = useState('');
   const [loading, setLoading] = useState(false);
+  const [zone, setZone] = useState<string | null>(null);
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
 
   const router = useRouter();
 
+  const handleGenerateLocation = () => {
+    if (!location.trim()) {
+      Alert.alert('Error', 'Primero ingresá una ubicación');
+      return;
+    }
+    const newCoords = getRandomCoords();
+    const newZone = getZone(newCoords.lat);
+    setCoords(newCoords);
+    setZone(newZone);
+  };
+
   const handleSubmit = async () => {
-    if (!title.trim() || !price || !location.trim()) {
-      Alert.alert('Error', 'Completá todos los campos obligatorios');
+    if (!title.trim() || !price || !location.trim() || !zone) {
+      Alert.alert('Error', 'Completá todos los campos y genera la georeferencia');
       return;
     }
 
@@ -46,9 +59,6 @@ export default function AddProperty() {
       return;
     }
 
-    const coords = getRandomCoords();
-    const zone = getZone(coords.lat);
-
     const newProperty = {
       id: Date.now().toString(),
       title: title.trim(),
@@ -56,8 +66,8 @@ export default function AddProperty() {
       category,
       price: parseFloat(price),
       location: location.trim(),
-      latitude: coords.lat,
-      longitude: coords.lng,
+      latitude: coords?.lat || 0,
+      longitude: coords?.lng || 0,
       zone,
       createdAt: new Date().toISOString(),
     };
@@ -87,10 +97,17 @@ export default function AddProperty() {
     setLocation('');
     setType('venta');
     setCategory('apartamento');
+    setZone(null);
+    setCoords(null);
   };
 
   return (
     <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Agregar Propiedad</Text>
+        <Text style={styles.back} onPress={() => router.push('/home')}>← Inicio</Text>
+      </View>
+
       <Text style={styles.label}>Título *</Text>
       <TextInput
         value={title}
@@ -142,11 +159,21 @@ export default function AddProperty() {
         placeholder="Ej: Capital Federal, Av. Siempre Viva 123"
       />
 
+      <Button title="Generar Georeferencia" onPress={handleGenerateLocation} />
+
+      {zone && (
+        <View style={styles.zoneBox}>
+          <Text style={styles.zoneTitle}>📍 Georeferencia Asignada</Text>
+          <Text style={styles.zoneText}><Text style={{ fontWeight: '600' }}>Zona:</Text> {zone}</Text>
+          <Text style={styles.coordsText}><Text style={{ fontWeight: '600' }}>Coordenadas:</Text> {coords?.lat.toFixed(6)}, {coords?.lng.toFixed(6)}</Text>
+        </View>
+      )}
+
       <View style={styles.buttonContainer}>
         <Button
           title={loading ? 'Guardando...' : 'Agregar Propiedad'}
           onPress={handleSubmit}
-          disabled={loading}
+          disabled={loading || !zone}
         />
       </View>
     </ScrollView>
@@ -155,6 +182,9 @@ export default function AddProperty() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#f9f9f9' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
+  title: { fontSize: 20, fontWeight: 'bold' },
+  back: { color: '#1976D2', fontSize: 16 },
   label: { fontSize: 16, fontWeight: '600', marginTop: 12, marginBottom: 4 },
   input: {
     borderWidth: 1,
@@ -176,4 +206,27 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   buttonContainer: { marginVertical: 20 },
+  zoneBox: {
+    marginTop: 20,
+    padding: 16,
+    backgroundColor: '#e3f2fd',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#bbdefb',
+  },
+  zoneTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#1565c0',
+    marginBottom: 8,
+  },
+  zoneText: {
+    fontSize: 15,
+    color: '#1976d2',
+    marginBottom: 4,
+  },
+  coordsText: {
+    fontSize: 14,
+    color: '#1976d2',
+  },
 });
