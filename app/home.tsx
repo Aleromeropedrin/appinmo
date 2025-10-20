@@ -1,6 +1,5 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -24,8 +23,8 @@ export default function HomeScreen() {
 type MenuItemProps = {
   label: string;
   emoji: string;
-  onPress?: () => void;
-  color?: string;
+  onPress: () => void;
+  color: string;
 };
 
 function MenuItem({ label, emoji, onPress, color }: MenuItemProps) {
