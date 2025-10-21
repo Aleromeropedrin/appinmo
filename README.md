@@ -1,8 +1,8 @@
-Entrega Final Curso Desarrollo de Applicaciones
-Instituto Coderhouse
-Comision 8387
-Profesor Pablo Macia
-Entregado por Alejandro Romero Pedrin
+Entrega Final Curso Desarrollo de Applicaciones //
+Instituto Coderhouse //
+Comision 83870 //
+Profesor Pablo Macia //
+Entregado por Alejandro Romero Pedrin //
 
 # PROYECTO APPINMO 
 
