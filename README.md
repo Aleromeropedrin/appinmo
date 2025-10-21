@@ -1,4 +1,10 @@
-# APPINMO
+Entrega Final Curso Desarrollo de Applicaciones
+Instituto Coderhouse
+Comision 8387
+Profesor Pablo Macia
+Entregado por Alejandro Romero Pedrin
+
+# PROYECTO APPINMO 
 
 **Gestión inmobiliaria profesional**: Aplicación móvil para agentes inmobiliarios con funciones de alta, listado y agendamiento de visitas. Diseñada para trabajar **online y offline**, sincronizando datos automáticamente al recuperar conexión.
 
